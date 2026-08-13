@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Surprise For You 💗</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Sacramento&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0d0710;
+    color:#fff;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+}
+
+button{
+    font-family:inherit;
+}
+
+.hidden{
+    display:none!important;
+}
+
+/* =====================================================
+   BACKGROUND PARTICLES
+===================================================== */
+
+#particles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+}
+
+.particle{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:#ffb6d9;
+    border-radius:50%;
+    opacity:.6;
+    animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{
+        opacity:.15;
+        transform:scale(.7);
+    }
+    to{
+        opacity:1;
+        transform:scale(1.5);
+    }
+}
+
+/* =====================================================
+   INTRO / PASSWORD
+===================================================== */
+
+#intro{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+        radial-gradient(circle at 20% 20%,#4a1838 0%,transparent 30%),
+        radial-gradient(circle at 80% 80%,#29163b 0%,transparent 30%),
+        #0d0710;
+
+    transition:opacity 1s ease;
+}
+
+.intro-content{
+    width:min(90%,500px);
+    text-align:center;
+    padding:30px;
+}
+
+.intro-small{
+    font-size:13px;
+    letter-spacing:4px;
+    color:#dba0bd;
+    margin-bottom:20px;
+}
+
+.intro-title{
+    font-family:'Sacramento',cursive;
+    font-size:clamp(65px,12vw,110px);
+    color:#fff;
+    line-height:.9;
+}
+
+.intro-subtitle{
+    color:#c9aaba;
+    margin:25px 0 35px;
+    font-size:14px;
+}
+
+.password-box{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+}
+
+.password-box input{
+    width:210px;
+    padding:15px 20px;
+    border-radius:50px;
+    border:1px solid #6c3a57;
+    background:#1a0e1c;
+    color:white;
+    text-align:center;
+    outline:none;
+}
+
+.password-box input:focus{
+    border-color:#ff8fc4;
+}
+
+.enter-btn{
+    padding:15px 23px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#ff78b7,#b74b91);
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.enter-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 30px #ff4fa44d;
+}
+
+.error{
+    color:#ff7fae;
+    font-size:12px;
+    margin-top:15px;
+    min-height:18px;
+}
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+#website{
+    opacity:0;
+    transition:opacity 1.5s ease;
+}
+
+section{
+    min-height:100vh;
+    position:relative;
+    z-index:1;
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px 20px;
+
+    background:
+        radial-gradient(circle at 50% 30%,#49162f 0%,transparent 35%),
+        linear-gradient(180deg,#0d0710,#160b18);
+}
+
+.hero-content{
+    max-width:900px;
+}
+
+.pre-title{
+    color:#d69bb8;
+    font-size:13px;
+    letter-spacing:6px;
+    text-transform:uppercase;
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-family:'Sacramento',cursive;
+    font-size:clamp(80px,15vw,180px);
+    font-weight:400;
+    line-height:.75;
+
+    background:linear-gradient(
+        135deg,
+        #fff,
+        #ffb6d9,
+        #e783b6
+    );
+
+    -webkit-background-clip:text;
+    color:transparent;
+
+    animation:heroFloat 4s ease-in-out infinite;
+}
+
+@keyframes heroFloat{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-12px);
+    }
+}
+
+.hero-name{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(30px,5vw,55px);
+    margin-top:30px;
+}
+
+.hero-description{
+    max-width:600px;
+    margin:25px auto;
+    color:#bda9b7;
+    line-height:1.9;
+}
+
+.scroll-down{
+    margin-top:60px;
+    color:#d493b2;
+    font-size:12px;
+    letter-spacing:3px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(10px);
+    }
+}
+
+/* =====================================================
+   FLOATING HEARTS
+===================================================== */
+
+.heart{
+    position:absolute;
+    color:#ff80b8;
+    opacity:.5;
+    animation:heartFloat linear infinite;
+}
+
+@keyframes heartFloat{
+    from{
+        transform:translateY(110vh) rotate(0deg);
+        opacity:0;
+    }
+    20%{
+        opacity:.6;
+    }
+    to{
+        transform:translateY(-20vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* =====================================================
+   ENVELOPE (FIXED)
+===================================================== */
+
+.letter-section{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:80px 20px;
+    background:#120913;
+}
+
+.section-label{
+    color:#d58eae;
+    font-size:12px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    margin-bottom:15px;
+}
+
+.section-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(45px,7vw,75px);
+    font-weight:500;
+    margin-bottom:30px;
+}
+
+.envelope{
+    width:min(90%,600px);
+    height:350px;
+    background:#f6dce8;
+    position:relative;
+    border-radius:5px;
+    cursor:pointer;
+    box-shadow:0 30px 80px #0008;
+    transition:.5s;
+    margin-top: 100px;
+    perspective: 1000px;
+}
+
+.envelope:hover{
+    transform:translateY(-8px);
+}
+
+.envelope-front{
+    position:absolute;
+    inset:0;
+    background:#eeb8cf;
+    clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+    z-index:3;
+}
+
+.envelope-flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:65%;
+    background:#f7d9e6;
+    clip-path:polygon(0 0,100% 0,50% 75%);
+    transform-origin:top;
+    transition: transform 0.8s ease, z-index 0.4s ease;
+    z-index:4;
+}
+
+.envelope.open .envelope-flap{
+    transform:rotateX(180deg);
+    z-index:1;
+}
+
+.letter-paper{
+    position:absolute;
+    width:85%;
+    height:85%;
+    left:7.5%;
+    top:7%;
+    background:#fffafc;
+    color:#4b2939;
+    padding:25px;
+    border-radius:3px;
+    z-index:2;
+    transition: transform 0.8s ease 0.4s;
+    overflow-y: auto;
+}
+
+.envelope.open .letter-paper{
+    transform:translateY(-140px);
+    z-index:5;
+}
+
+.letter-paper h3{
+    font-family:'Sacramento',cursive;
+    font-size:45px;
+    color:#c85c91;
+}
+
+.letter-paper p{
+    margin-top:15px;
+    font-size:13px;
+    line-height:1.8;
+}
+
+/* =====================================================
+   GIFT (FIXED)
+===================================================== */
+
+.gift-section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background: radial-gradient(circle,#39182d,#0d0710 60%);
+}
+
+.gift{
+    width:180px;
+    height:150px;
+    position:relative;
+    margin-top:50px;
+    cursor:pointer;
+    transition:.5s;
+}
+
+.gift:hover{
+    transform:scale(1.05);
+}
+
+.gift-box{
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:180px;
+    height:120px;
+    background:linear-gradient(135deg,#d65c91,#913a6d);
+    border-radius:5px;
+    z-index:1;
+}
+
+.gift-ribbon{
+    position:absolute;
+    left:75px;
+    bottom:0;
+    width:30px;
+    height:120px;
+    background:#f6c2d9;
+    z-index:2;
+}
+
+.gift-lid{
+    position:absolute;
+    width:194px;
+    height:35px;
+    left:-7px;
+    top:0px;
+    background:#e77baa;
+    border-radius:5px;
+    z-index:3;
+    transition: transform 0.8s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.gift.open .gift-lid{
+    transform:translateY(-80px) rotate(-12deg);
+}
+
+.gift-message{
+    opacity:0;
+    transform:translateY(20px);
+    transition:1s ease;
+    margin-top:40px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:28px;
+    color:#ffb6d9;
+}
+
+.gift.open ~ .gift-message{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* =====================================================
+   MEMORIES & MODAL (FIXED & ADDED)
+===================================================== */
+
+.memories{
+    padding:100px 7%;
+    background:#100811;
+    text-align:center;
+}
+
+.memory-grid{
+    width:min(1100px,100%);
+    margin:50px auto 0;
+
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.memory{
+    height:300px;
+    border-radius:12px;
+    overflow:hidden;
+    position:relative;
+    background:linear-gradient(135deg,#472039,#241323);
+    transition:.5s;
+    cursor:pointer;
+}
+
+.memory:hover{
+    transform:translateY(-12px) rotate(1deg);
+}
+
+.memory img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.6s;
+}
+
+.memory:hover img{
+    transform:scale(1.08);
+}
+
+.memory-overlay{
+    position:absolute;
+    inset:auto 0 0 0;
+    padding:35px 20px 20px;
+    background:linear-gradient(transparent,#000c);
+    text-align:left;
+}
+
+.memory-overlay h3{
+    font-family:'Cormorant Garamond',serif;
+    font-size:25px;
+}
+
+.memory-overlay p{
+    color:#c9b3bf;
+    font-size:11px;
+    margin-top:4px;
+}
+
+/* IMAGE MODAL POP-UP */
+.image-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.image-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.image-modal img {
+    max-width: 90vw;
+    max-height: 85vh;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+    object-fit: contain;
+}
+
+.image-modal.active img {
+    transform: scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: #ffb6d9;
+    font-size: 35px;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s ease;
+}
+
+.modal-close:hover {
+    transform: scale(1.2);
+}
+
+/* =====================================================
+   CAKE
+===================================================== */
+
+.cake-section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    background:
+        radial-gradient(circle at center,#45172f,#0d0710 65%);
+}
+
+.cake{
+    width:260px;
+    height:220px;
+    position:relative;
+    margin:40px 0;
+}
+
+.cake-bottom{
+    position:absolute;
+    bottom:0;
+    width:260px;
+    height:100px;
+    background:linear-gradient(135deg,#d76597,#9d3e72);
+    border-radius:10px 10px 20px 20px;
+}
+
+.cake-top{
+    position:absolute;
+    bottom:80px;
+    width:260px;
+    height:55px;
+    background:#f3c6d9;
+    border-radius:50%;
+}
+
+.cream{
+    position:absolute;
+    bottom:65px;
+    width:260px;
+    height:50px;
+    background:#fff5fa;
+    border-radius:50%;
+}
+
+.candle{
+    position:absolute;
+    bottom:130px;
+    left:122px;
+    width:16px;
+    height:70px;
+    background:repeating-linear-gradient(
+        45deg,
+        #fff,
+        #fff 8px,
+        #f47cab 8px,
+        #f47cab 16px
+    );
+    border-radius:5px;
+}
+
+.flame{
+    position:absolute;
+    bottom:195px;
+    left:120px;
+    width:20px;
+    height:30px;
+    background:#ffb347;
+    border-radius:50% 50% 50% 50%;
+    cursor:pointer;
+    animation:flicker .5s infinite alternate;
+    box-shadow:0 0 25px #ffb347;
+}
+
+@keyframes flicker{
+    from{
+        transform:scale(.9);
+    }
+    to{
+        transform:scale(1.15);
+    }
+}
+
+.flame.off{
+    opacity:0;
+    animation:none;
+    box-shadow:none;
+}
+
+.wish{
+    opacity:0;
+    margin-top:20px;
+    font-family:'Sacramento',cursive;
+    font-size:45px;
+    color:#ffafd2;
+    transition:1s;
+}
+
+.wish.show{
+    opacity:1;
+}
+
+/* =====================================================
+   FINAL LETTER
+===================================================== */
+
+.final-letter{
+    min-height:100vh;
+    padding:100px 20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+        linear-gradient(#0d0710dd,#0d0710dd),
+        radial-gradient(circle at center,#68264c,#0d0710);
+}
+
+.final-card{
+    max-width:750px;
+    padding:60px 50px;
+    border:1px solid #5b3048;
+    background:#180d18cc;
+    backdrop-filter:blur(15px);
+    text-align:left;
+    border-radius:15px;
+    box-shadow:0 30px 100px #0008;
+}
+
+.final-card h2{
+    font-family:'Sacramento',cursive;
+    font-size:70px;
+    color:#ffabd0;
+    margin-bottom:25px;
+}
+
+.final-card p{
+    color:#cdb8c5;
+    line-height:2;
+    font-size:14px;
+    margin-bottom:18px;
+}
+
+.signature{
+    font-family:'Sacramento',cursive;
+    color:#ffabd0!important;
+    font-size:35px!important;
+}
+
+/* =====================================================
+   FINAL SCREEN
+===================================================== */
+
+.end{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    background:
+        radial-gradient(circle at center,#681d45,#0d0710 65%);
+}
+
+.end h1{
+    font-family:'Sacramento',cursive;
+    font-size:clamp(80px,15vw,170px);
+    font-weight:400;
+    color:#ffb1d4;
+}
+
+.end p{
+    color:#c5aeba;
+    max-width:500px;
+    line-height:2;
+}
+
+.big-heart{
+    font-size:70px;
+    margin-top:30px;
+    animation:heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat{
+    0%,100%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.2);
+    }
+}
+
+/* =====================================================
+   MUSIC
+===================================================== */
+
+.music{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+
+    width:55px;
+    height:55px;
+
+    border-radius:50%;
+    border:1px solid #8c4c70;
+
+    background:#1d0e1c;
+    color:#ffafd2;
+
+    cursor:pointer;
+    z-index:5000;
+
+    font-size:20px;
+
+    box-shadow:0 10px 30px #0008;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:800px){
+
+    .memory-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:500px){
+
+    .password-box{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .password-box input{
+        width:100%;
+    }
+
+    .enter-btn{
+        width:100%;
+    }
+
+    .memory-grid{
+        grid-template-columns:1fr;
+    }
+
+    .final-card{
+        padding:40px 25px;
+    }
+
+    .envelope{
+        height:300px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- PARTICLES -->
+
+<div id="particles"></div>
+
+
+<!-- =====================================================
+     PASSWORD SCREEN
+===================================================== -->
+
+<div id="intro">
+
+    <div class="intro-content">
+
+        <div class="intro-small">
+            Dis shi took 1546 lines of code btw
+        </div>
+
+        <div class="intro-title">
+            For you my love
+        </div>
+
+        <div class="intro-subtitle">
+            enter ur bday (das the password)😉
+        </div>
+
+        <div class="password-box">
+
+            <input
+                id="password"
+                type="password"
+                placeholder="Enter the secret..."
+            >
+
+            <button class="enter-btn" onclick="enterWebsite()">
+                Enter ✨
+            </button>
+
+        </div>
+
+        <div class="error" id="error"></div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     WEBSITE
+===================================================== -->
+
+<div id="website">
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="pre-title">
+            Today is your day
+        </div>
+
+        <h1>
+            Happy Birthday
+        </h1>
+
+        <div class="hero-name">
+            To <strong>AYSHA!!(my wife)</strong> 💗
+        </div>
+
+        <p class="hero-description">
+            I could've just sent you a normal birthday message...
+            <br>
+            but where's the fun in that?
+            So instead, I made you this cute shi. Hope u like it ✨
+        </p>
+
+        <div class="scroll-down">
+            SCROLL DOWN ↓
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ENVELOPE -->
+
+<section class="letter-section">
+
+    <div class="section-label">
+        Part One
+    </div>
+
+    <h2 class="section-title">
+        I wrote something for you 💌
+    </h2>
+
+    <div
+        class="envelope"
+        onclick="openEnvelope(this)"
+    >
+
+        <div class="letter-paper">
+
+            <h3>To my love,</h3>
+
+            <p>
+                If ur reading this, congrats on figuring out the password. so anyways..HAPPY BIRTHDAY 💗
+            </p>
+
+            <p>
+                I honestly don't know how to put into words
+                how grateful I am that I met you.
+            </p>
+
+            <p>
+                You've become one of those people who can
+                make an ordinary day feel a better (don even ask where i pulled these lines from)
+            </p>
+
+            <p>
+                I hope this year gives you everything
+                you're hoping for and more. 😉
+            </p>
+
+        </div>
+
+        <div class="envelope-flap"></div>
+
+        <div class="envelope-front"></div>
+
+    </div>
+
+    <p style="margin-top:35px;color:#9f8292;font-size:12px;">
+        Tap the envelope 💗
+    </p>
+
+</section>
+
+
+<!-- GIFT -->
+
+<section class="gift-section">
+
+    <div class="section-label">
+        Part Two
+    </div>
+
+    <h2 class="section-title">
+        I got you something 🎁
+    </h2>
+
+    <div
+        class="gift"
+        onclick="openGift(this)"
+    >
+
+        <div class="gift-lid"></div>
+
+        <div class="gift-ribbon"></div>
+
+        <div class="gift-box"></div>
+
+    </div>
+
+    <div class="gift-message">
+       FAHHH✨<br>
+       there's ntg there dw...I'm tuff I know💗
+    </div>
+
+    <p style="margin-top:30px;color:#a58b99;font-size:12px;">
+        Click the gift box
+    </p>
+
+</section>
+
+
+<!-- MEMORIES -->
+
+<section class="memories">
+
+    <div class="section-label">
+        Part Three
+    </div>
+
+    <h2 class="section-title">
+        Little Memories 📸
+    </h2>
+
+    <p style="color:#a58b99;">
+        Some moments are too good to forget. (click the photo fatass)
+    </p>
+
+
+    <div class="memory-grid">
+
+        <div class="memory" onclick="openModal(this)">
+            <img src="photos/photo1.jpg" alt="Memory 1">
+            <div class="memory-overlay">
+                <h3>That One Day</h3>
+                <p>Danm i look autistic. My first snap btw</p>
+            </div>
+        </div>
+
+        <div class="memory" onclick="openModal(this)">
+            <img src="photos/photo2.jpg" alt="Memory 2">
+            <div class="memory-overlay">
+                <h3>The Chaos</h3>
+                <p>we soo cooch</p>
+            </div>
+        </div>
+
+        <div class="memory" onclick="openModal(this)">
+            <img src="photos/photo3.jpg" alt="Memory 3">
+            <div class="memory-overlay">
+                <h3>yoo dis peak</h3>
+                <p>feed me please</p>
+            </div>
+        </div>
+
+        <div class="memory" onclick="openModal(this)">
+            <img src="photos/photo4.jpg" alt="Memory 4">
+            <div class="memory-overlay">
+                <h3>Us 💗</h3>
+                <p>I love you</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FULL IMAGE POPUP MODAL -->
+<div id="imageModal" class="image-modal" onclick="closeModal()">
+    <span class="modal-close">&times;</span>
+    <img id="modalImage" src="" alt="Full Memory View">
+</div>
+
+
+<!-- CAKE -->
+
+<section class="cake-section">
+
+    <div class="section-label">
+        Part Four
+    </div>
+
+    <h2 class="section-title">
+        Make A HALAL Wish 🎂
+    </h2>
+
+    <div class="cake">
+
+        <div
+            class="flame"
+            id="flame"
+            onclick="blowCandle()"
+        ></div>
+
+        <div class="candle"></div>
+
+        <div class="cream"></div>
+
+        <div class="cake-top"></div>
+
+        <div class="cake-bottom"></div>
+
+    </div>
+
+    <div
+        class="wish"
+        id="wish"
+    >
+        ✨Mashallah Inshallah ✨
+    </div>
+
+    <p style="color:#a58b99;font-size:12px;">
+        Click the flame to blow out the candle 🕯️
+    </p>
+
+</section>
+
+
+<!-- FINAL LETTER -->
+
+<section class="final-letter">
+
+    <div class="final-card">
+
+        <h2>
+            One Last Thing...
+        </h2>
+
+        <p>
+       Happy Birthday to the one who knows me better than almost anyone.
+        Thank you for always showing up, listening, putting up with me,
+         and somehow managing to bring so much coochness into my life.
+          I genuinely couldn't ask for a better best friend.
+        </p>
+
+        <p>
+         You're such an amazing person, and I'm honestly so glad
+          that life somehow brought you into mine.
+        </p>
+
+        <p>
+        Thank you for all the laughs, the random ahh conversations, code names🤣🤣,the 
+        ridiculous moments,the inside jokes, and every little memory we've made along the way. 
+        Some of my favorite moments wouldn't exist if you weren't there.
+        </p>
+
+        <p>
+         I hope this next year of your life brings you new adventures, good people, 
+         unforgettable memories, and so many reasons to smile. I hope you get everything 
+         you've been wishing for, even the things you haven't told anyone about yet (HAVE to tell me tho).
+        </p>
+
+        <p>
+        So here's to another year (6 years) of you being you, another year of us making memories,
+         and hopefully a whole lot more ridiculous moments we can look back on someday and laugh about.
+         (MAN I MISS BEING IN THE SAME CLASS W U😭😭).
+        </p>
+
+        <p class="signature">
+            Happy Birthday,
+            <br>
+            from someone who cares about you a lot 💕
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- END -->
+
+<section class="end">
+
+    <h1>
+       One More Time
+    </h1>
+    <h1>
+        Happy Birthday
+    </h1>
+
+    <p>
+       Im always here here for you ✨
+    </p>
+
+    <div class="big-heart">
+        ❤️
+    </div>
+
+</section>
+
+</div>
+
+
+<!-- MUSIC BUTTON -->
+
+<button
+    class="music"
+    onclick="toggleMusic()"
+    id="musicButton"
+>
+    🎵
+</button>
+
+<audio id="music" loop>
+    <source src="music/song.wav" type="audio/wav">
+</audio>
+
+
+<script>
+
+/* =====================================================
+   SETTINGS
+===================================================== */
+
+const SECRET_PASSWORD = "20810";
+
+/* =====================================================
+   ENTER WEBSITE
+===================================================== */
+
+function enterWebsite(){
+
+    const input =
+        document.getElementById("password").value.trim();
+
+    const error =
+        document.getElementById("error");
+
+    if(input.toLowerCase() === SECRET_PASSWORD.toLowerCase()){
+
+        const intro =
+            document.getElementById("intro");
+
+        intro.style.opacity = "0";
+
+        // PLAY MUSIC ON ENTRY
+        const music = document.getElementById("music");
+        const button = document.getElementById("musicButton");
+        
+        music.play().then(() => {
+            playing = true;
+            button.innerHTML = "🔊";
+        }).catch(err => {
+            console.log("Audio autoplay error:", err);
+        });
+
+        setTimeout(() => {
+
+            intro.classList.add("hidden");
+
+            const website =
+                document.getElementById("website");
+
+            website.style.opacity = "1";
+
+            startHearts();
+
+        },1000);
+
+    }
+
+    else{
+
+        error.innerText =
+            "Hmm... that's not the secret 👀 Try again.";
+
+    }
+
+}
+
+
+/* ENTER KEY */
+
+document
+.getElementById("password")
+.addEventListener("keydown",function(event){
+
+    if(event.key === "Enter"){
+        enterWebsite();
+    }
+
+});
+
+
+/* =====================================================
+   ENVELOPE
+===================================================== */
+
+function openEnvelope(envelope){
+
+    envelope.classList.toggle("open");
+
+}
+
+
+/* =====================================================
+   GIFT
+===================================================== */
+
+function openGift(gift){
+
+    gift.classList.toggle("open");
+
+}
+
+
+/* =====================================================
+   PHOTO MODAL POP-UP
+===================================================== */
+
+function openModal(element) {
+    const imgSrc = element.querySelector("img").src;
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("modalImage");
+    
+    modalImg.src = imgSrc;
+    modal.classList.add("active");
+}
+
+function closeModal() {
+    const modal = document.getElementById("imageModal");
+    modal.classList.remove("active");
+}
+
+
+/* =====================================================
+   CANDLE
+===================================================== */
+
+function blowCandle(){
+
+    const flame =
+        document.getElementById("flame");
+
+    const wish =
+        document.getElementById("wish");
+
+    flame.classList.add("off");
+
+    wish.classList.add("show");
+
+    createConfetti();
+
+}
+
+
+/* =====================================================
+   MUSIC
+===================================================== */
+
+let playing = false;
+
+function toggleMusic(){
+
+    const music =
+        document.getElementById("music");
+
+    const button =
+        document.getElementById("musicButton");
+
+    if(!playing){
+
+        music.play();
+
+        playing = true;
+
+        button.innerHTML = "🔊";
+
+    }
+
+    else{
+
+        music.pause();
+
+        playing = false;
+
+        button.innerHTML = "🎵";
+
+    }
+
+}
+
+
+/* =====================================================
+   FLOATING HEARTS
+===================================================== */
+
+function startHearts(){
+
+    setInterval(() => {
+
+        const heart =
+            document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML =
+            ["♡","♥","✦","✧"][Math.floor(Math.random()*4)];
+
+        heart.style.left =
+            Math.random()*100 + "vw";
+
+        heart.style.fontSize =
+            (12 + Math.random()*20) + "px";
+
+        heart.style.animationDuration =
+            (6 + Math.random()*6) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+
+            heart.remove();
+
+        },12000);
+
+    },700);
+
+}
+
+
+/* =====================================================
+   CONFETTI
+===================================================== */
+
+function createConfetti(){
+
+    const symbols =
+        ["💗","✨","💕","🎀","⭐","♡"];
+
+    for(let i=0;i<70;i++){
+
+        const piece =
+            document.createElement("div");
+
+        piece.innerHTML =
+            symbols[
+                Math.floor(
+                    Math.random()*symbols.length
+                )
+            ];
+
+        piece.style.position = "fixed";
+
+        piece.style.left =
+            Math.random()*100 + "vw";
+
+        piece.style.top = "-20px";
+
+        piece.style.zIndex = "9999";
+
+        piece.style.fontSize =
+            (12+Math.random()*22) + "px";
+
+        piece.style.pointerEvents = "none";
+
+        piece.animate(
+
+            [
+                {
+                    transform:"translateY(0) rotate(0deg)",
+                    opacity:1
+                },
+
+                {
+                    transform:
+                    `translateY(110vh)
+                     rotate(${Math.random()*720}deg)`,
+                    opacity:0
+                }
+            ],
+
+            {
+                duration:
+                    2000 + Math.random()*3000,
+
+                easing:"linear"
+            }
+
+        );
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => {
+
+            piece.remove();
+
+        },5500);
+
+    }
+
+}
+
+
+/* =====================================================
+   STAR PARTICLES
+===================================================== */
+
+const particleContainer =
+    document.getElementById("particles");
+
+for(let i=0;i<100;i++){
+
+    const particle =
+        document.createElement("div");
+
+    particle.className = "particle";
+
+    particle.style.left =
+        Math.random()*100 + "%";
+
+    particle.style.top =
+        Math.random()*100 + "%";
+
+    particle.style.animationDelay =
+        Math.random()*3 + "s";
+
+    particleContainer.appendChild(particle);
+
+}
+
+</script>
+
+</body>
+</html>
